@@ -1,6 +1,7 @@
 // main.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:quick_share/core/providers/permission_provider.dart';
 import 'core/providers/user_provider.dart';
 import 'core/providers/connection_provider.dart';
 import 'screens/onboarding_screen.dart';
@@ -22,6 +23,9 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ConnectionProvider>(
           create: (context) => ConnectionProvider(),
+        ),
+        ChangeNotifierProvider<PermissionProvider>(
+          create: (context) => PermissionProvider(),
         ),
       ],
       child: Consumer<UserProvider>(

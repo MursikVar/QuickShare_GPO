@@ -8,14 +8,9 @@ class ConnectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Используем Consumer с проверкой на null
+    // Используем Consumer без проверки на null
     return Consumer<ConnectionProvider>(
       builder: (context, connectionProvider, child) {
-        if (connectionProvider == false) {
-          return Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
         // Показываем соответствующий экран в зависимости от статуса
         return _buildScreenByStatus(context, connectionProvider.status);
       },
